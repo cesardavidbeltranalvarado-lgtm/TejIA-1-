@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+/* Marketplace: toast y panel carrito */
+@keyframes app-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes app-toast-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+}
+
+.app-toast-visible {
+  animation: app-toast-in 0.35s ease-out forwards;
+}
+
+.app-toast-hiding {
+  animation: app-toast-out 0.28s ease-in forwards;
+}
+
+.app-cart-scroll {
+  max-height: min(70vh, 22rem);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.45) transparent;
+}
+
+.app-cart-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-cart-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 999px;
+}
+
+/* Panel de filtros marketplace */
+.app-filter-panel {
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.25),
+    0 20px 40px -12px rgba(91, 33, 182, 0.15);
+}
+
+.app-filter-panel:focus-within {
+  border-color: rgba(167, 139, 250, 0.22);
+}
+
+/* Chat IA: entrada suave */
+@keyframes chat-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-chat-msg-enter {
+  animation: chat-msg-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Cursor “máquina de escribir” */
+@keyframes chat-cursor-pulse {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.chat-typewriter-cursor {
+  margin-left: 1px;
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  vertical-align: -0.125em;
+  background: rgb(251 191 36 / 0.85);
+  animation: chat-cursor-pulse 0.95s steps(2) infinite;
+}
+
+/* Indicador “IA escribiendo…” */
+@keyframes chat-dot {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.65);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.app-chat-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(251 191 36 / 0.75);
+  animation: chat-dot 1s ease-in-out infinite;
+}
+
+.app-chat-typing-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.app-chat-typing-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
